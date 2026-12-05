@@ -2,7 +2,7 @@ import React from "react";
 import SearchResult from "../components/SearchResult/SearchResult";
 
 function OavPage() {
-  const url = "https://api.jikan.moe/v4/anime?type=ova";
+  const url = `${import.meta.env.VITE_API_URL}/anime?type=ova`;
   return <SearchResult url={url} />;
 }
 

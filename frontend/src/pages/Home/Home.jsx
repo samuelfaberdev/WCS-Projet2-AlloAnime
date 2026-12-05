@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
 import axios from "axios";
+import { useEffect, useState } from "react";
 
-import Categorie from "../../components/Categorie/Categorie";
-import Carrousel from "../../components/Carrousel/Carrousel";
 import AnimeDetailedCard from "../../components/AnimeDetailedCard/AnimeDetailedCard";
+import Carrousel from "../../components/Carrousel/Carrousel";
+import Categorie from "../../components/Categorie/Categorie";
 import "./Home.scss";
 
 export default function Home() {
@@ -17,7 +17,9 @@ export default function Home() {
   useEffect(() => {
     axios
       .get(
-        "https://api.jikan.moe/v4/anime?type=tv&genres=1&page=2&min_score=1&order_by=rank"
+        `${
+          import.meta.env.VITE_API_URL
+        }/anime?type=tv&genres=1&page=2&min_score=1&order_by=rank`
       )
       .then((response) => {
         setAnimesAction(response.data.data);
@@ -25,7 +27,9 @@ export default function Home() {
       .catch((e) => console.error(e));
     axios
       .get(
-        "https://api.jikan.moe/v4/anime?type=tv&genres=30&page=1&min_score=1&order_by=rank"
+        `${
+          import.meta.env.VITE_API_URL
+        }/anime?type=tv&genres=30&page=1&min_score=1&order_by=rank`
       )
       .then((response) => {
         setAnimesSports(response.data.data);
@@ -33,7 +37,9 @@ export default function Home() {
       .catch((e) => console.error(e));
     axios
       .get(
-        "https://api.jikan.moe/v4/anime?type=tv&genres=24&page=1&min_score=6"
+        `${
+          import.meta.env.VITE_API_URL
+        }/anime?type=tv&genres=24&page=1&min_score=6`
       )
       .then((response) => {
         setAnimesSciFi(response.data.data);
@@ -42,20 +48,22 @@ export default function Home() {
     setTimeout(() => {
       axios
         .get(
-          "https://api.jikan.moe/v4/anime?type=tv&genres=15&page=1&min_score=7"
+          `${
+            import.meta.env.VITE_API_URL
+          }/anime?type=tv&genres=15&page=1&min_score=7`
         )
         .then((response) => {
           setAnimesDrama(response.data.data);
         })
         .catch((e) => console.error(e));
       axios
-        .get("https://api.jikan.moe/v4/random/anime?rating=r17")
+        .get(`${import.meta.env.VITE_API_URL}/random/anime?rating=r17`)
         .then((response) => {
           setRandomAnime1(response.data.data);
         })
         .catch((e) => console.error(e));
       axios
-        .get("https://api.jikan.moe/v4/random/anime?rating=r17")
+        .get(`${import.meta.env.VITE_API_URL}/random/anime?rating=r17`)
         .then((response) => {
           setRandomAnime2(response.data.data);
           setLoading(true);

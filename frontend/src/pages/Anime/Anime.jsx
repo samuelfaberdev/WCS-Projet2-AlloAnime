@@ -1,8 +1,8 @@
-import { useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
 import axios from "axios";
-import Episode from "./Episode/Episode";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import "./Anime.scss";
+import Episode from "./Episode/Episode";
 
 export default function Anime() {
   const { idAnime } = useParams();
@@ -11,8 +11,10 @@ export default function Anime() {
   const [anime, setAnime] = useState({});
   const [episodes, setEpisodes] = useState([]);
 
-  const API = `https://api.jikan.moe/v4/anime/${idAnime}/full`;
-  const APIEpisodes = `https://api.jikan.moe/v4/anime/${idAnime}/videos/episodes`;
+  const API = `${import.meta.env.VITE_API_URL}/anime/${idAnime}/full`;
+  const APIEpisodes = `${
+    import.meta.env.VITE_API_URL
+  }/anime/${idAnime}/videos/episodes`;
 
   useEffect(() => {
     axios

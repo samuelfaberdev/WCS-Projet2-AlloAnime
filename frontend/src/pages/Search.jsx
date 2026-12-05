@@ -7,10 +7,14 @@ export function Search() {
   return (
     <div>
       {recherche === "" ? (
-        <SearchResult url="https://api.jikan.moe/v4/anime?type=tv&limit=25" />
+        <SearchResult
+          url={`${import.meta.env.VITE_API_URL}/anime?type=tv&limit=25`}
+        />
       ) : (
         <SearchResult
-          url={`https://api.jikan.moe/v4/anime?type=tv&limit=25&q=${recherche}`}
+          url={`${
+            import.meta.env.VITE_API_URL
+          }/anime?type=tv&limit=25&q=${recherche}`}
         />
       )}
     </div>
@@ -21,7 +25,9 @@ export function SearchWithoutParams() {
   // On rentre dans ce composant si l'url resemble à : /search/ ou /search
   return (
     <div>
-      <SearchResult url="https://api.jikan.moe/v4/anime?type=tv&limit=25" />
+      <SearchResult
+        url={`${import.meta.env.VITE_API_URL}/anime?type=tv&limit=25`}
+      />
     </div>
   );
 }
